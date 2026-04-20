@@ -1,9 +1,11 @@
 const { Router } = require('express');
-const { register, login } = require('../controllers/auth.controller');
+const { login, getProfile } = require('../controllers/auth.controller');
+const { requireAuth } = require('../middlewares/auth.middleware');
 
 const router = Router();
 
-router.post('/register', register);
+// No public register - users are created by admin only
 router.post('/login', login);
+router.get('/profile', requireAuth, getProfile);
 
 module.exports = router;
